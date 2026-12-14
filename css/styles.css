@@ -439,3 +439,82 @@ dialog::backdrop {
         transition: none;
     }
 }
+
+
+.screenshot {
+    float: left;
+    width: 45%;
+    margin: 0 1.5rem 1rem 0;
+}
+
+.card h3,
+.card details {
+    clear: both;
+}
+
+.card {
+    overflow: auto;
+}
+
+pre {
+    background-color: #22313f;
+    color: #e4e9f0;
+    padding: 1rem;
+    overflow: auto;
+}
+
+body > nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--primary-dark);
+    text-align: center;
+    padding: 0.5rem;
+    z-index: 100;
+}
+
+a.back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background-color: var(--accent);
+    color: #22313f;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius);
+    z-index: 100;
+}
+
+.card {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: var(--accent);
+    color: #22313f;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+}
+
+.thanks-page {
+    position: relative;
+    min-height: 60vh;
+}
+
+.thanks-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    padding: 2rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+}
