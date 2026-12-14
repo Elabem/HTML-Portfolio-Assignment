@@ -4,10 +4,25 @@
 
 /* Palette: ocean #176b70, deep evergreen #20343a, amber #e79b45, mist #f1f6f4 */
 
+:root {
+    --primary: #176b70;
+    --primary-dark: #12575b;
+    --accent: hsl(33, 78%, 59%);
+    --text: #20343a;
+    --muted: #526c70;
+    --bg: #f1f6f4;
+    --surface: white;
+    --border: #d5e2de;
+    --overlay: rgba(241, 246, 244, 0.9);
+    --glow: #ffe7c5;
+    --space: 1rem;
+    --radius: 0.5rem;
+}
+
 /* -------------------- Base -------------------- */
 body {
-    background-color: #f1f6f4;
-    color: #20343a;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: 'Poppins', Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.7;
@@ -28,7 +43,7 @@ h3 {
 }
 
 h1 {
-    color: #176b70;
+    color: var(--primary);
     font-size: 2.5rem;
     font-weight: 700;
     text-align: center;
@@ -36,7 +51,7 @@ h1 {
 }
 
 h2 {
-    color: rgb(23, 107, 112);
+    color: var(--primary);
     font-size: 1.8rem;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -78,9 +93,9 @@ mark {
 }
 
 .btn {
-    background-color: #176b70;
+    background-color: var(--primary);
     border: 0;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     color: white;
     cursor: pointer;
     font-family: inherit;
@@ -92,10 +107,10 @@ mark {
 }
 
 .card {
-    background-color: white;
-    border: 1px solid #d5e2de;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-left: 4px solid #e79b45;
-    border-radius: 0.75rem;
+    border-radius: var(--radius);
     box-shadow: 0 0.5rem 1.5rem rgba(32, 52, 58, 0.07);
 }
 
@@ -110,7 +125,7 @@ nav a {
 }
 
 .card > p {
-    color: #526c70;
+    color: var(--muted);
 }
 
 h2 + p {
@@ -134,11 +149,26 @@ h2 + p::first-line {
 
 /* -------------------- Links, states, and form controls -------------------- */
 a:link {
-    color: #176b70;
+    color: var(--primary);
 }
 
 a:visited {
     color: #526d73;
+}
+
+nav a:link,
+nav a:visited {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: var(--accent);
+    position: relative;
+    top: -3px;
+    text-decoration: none;
 }
 
 a:hover {
@@ -176,8 +206,10 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-    border: 2px solid #176b70;
+    background-color: var(--surface);
+    border: 2px solid var(--primary);
     border-radius: 0.35rem;
+    color: var(--text);
     font-family: inherit;
     font-size: 1rem;
 }
@@ -193,7 +225,7 @@ abbr[title] {
 }
 
 .btn:hover {
-    background-color: #12575b;
+    background-color: var(--primary-dark);
 }
 
 .btn-secondary:hover {
@@ -216,7 +248,7 @@ tbody tr:nth-child(even) {
 main {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 var(--space);
 }
 
 header {
@@ -264,12 +296,12 @@ header img {
 }
 
 header img {
-    border: 4px solid white;
+    border: 4px solid var(--surface);
     border-radius: 50%;
 }
 
 nav a {
-    border: 1px solid #176b70;
+    border: 1px solid var(--primary);
     border-radius: 0.4rem;
     display: inline-block;
     margin: 0.25rem;
@@ -277,7 +309,7 @@ nav a {
 }
 
 fieldset {
-    border: 2px solid #d5e2de;
+    border: 2px solid var(--border);
     border-radius: 0.5rem;
     margin: 0 0 1rem;
     padding: 1rem;
@@ -340,8 +372,8 @@ button {
 
 /* -------------------- Layered backgrounds and transparency -------------------- */
 header {
-    background-color: #12575b;
-    background-image: url("../images/pattern.png"), linear-gradient(135deg, #176b70, #0b5364);
+    background-color: var(--primary-dark);
+    background-image: url("../images/pattern.png"), linear-gradient(135deg, var(--primary), #0b5364);
     background-position: left top, center;
     background-repeat: repeat, no-repeat;
     color: white;
@@ -356,20 +388,8 @@ header .tagline {
     color: rgba(255, 255, 255, 0.92);
 }
 
-header nav a:link,
-header nav a:visited {
-    border-color: rgba(255, 255, 255, 0.6);
-    color: white;
-}
-
-header nav a:hover {
-    background-color: rgba(255, 255, 255, 0.16);
-    color: white;
-    text-decoration: none;
-}
-
 header .btn {
-    background-color: hsl(33, 78%, 59%);
+    background-color: var(--accent);
     color: #20343a;
 }
 
@@ -379,7 +399,7 @@ header .btn:hover {
 
 #contact {
     background-color: #e7f0ed;
-    background-image: linear-gradient(rgba(241, 246, 244, 0.9), rgba(241, 246, 244, 0.9)), url("../images/contact-bg.jpg");
+    background-image: linear-gradient(var(--overlay), var(--overlay)), url("../images/contact-bg.jpg");
     background-attachment: fixed;
     background-position: center;
     background-size: cover;
@@ -389,7 +409,7 @@ header .btn:hover {
 
 aside {
     background-color: #fff8ee;
-    background-image: radial-gradient(circle at top left, #ffe7c5, rgba(255, 255, 255, 0.82) 70%);
+    background-image: radial-gradient(circle at top left, var(--glow), rgba(255, 255, 255, 0.82) 70%);
     border-left: 6px solid #e79b45;
     padding: 1rem 1.5rem;
 }
@@ -439,7 +459,6 @@ dialog::backdrop {
         transition: none;
     }
 }
-
 
 .screenshot {
     float: left;
@@ -519,7 +538,6 @@ a.back-to-top {
     text-align: center;
 }
 
-
 header {
     display: flex;
     flex-direction: row;
@@ -596,4 +614,154 @@ footer p {
     grid-template-columns: 1fr 1fr;
     column-gap: 2rem;
     row-gap: 1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+fieldset {
+    min-width: 0;
+}
+
+select,
+textarea {
+    max-width: 100%;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    .hero-text,
+    .hero-text h1,
+    .hero-text .tagline {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+
+    section,
+    aside {
+        padding: var(--space);
+    }
+
+    nav a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #6ea8ff;
+        --text: #e4e9f0;
+        --muted: #a9b6c6;
+        --bg: #0f1722;
+        --surface: #1b2635;
+        --border: #2c3a4d;
+        --overlay: rgba(15, 23, 34, 0.9);
+        --glow: #3a2e17;
+    }
+
+    mark {
+        color: var(--text);
+    }
+}
+
+@media (pointer: coarse) {
+    .btn,
+    nav a {
+        min-height: 44px;
+    }
+}
+
+.btn,
+nav a {
+    transition: background-color 0.3s ease;
+}
+
+.card img {
+    transition: opacity 0.3s ease;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text {
+    animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+#logo {
+    animation: spin 1s ease-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.badge {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
 }
