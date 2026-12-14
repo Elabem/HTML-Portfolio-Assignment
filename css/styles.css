@@ -2,8 +2,9 @@
    Elabem Medfer Alemu | Portfolio stylesheet
    ========================================================== */
 
-/* Palette: ocean #176b70, deep evergreen #20343a, amber #e79b45, mist #f1f6f4 */
-
+/*
+Chapter 3 Part II — Custom Properties (:root)
+*/
 :root {
     --primary: #176b70;
     --primary-dark: #12575b;
@@ -156,6 +157,15 @@ a:visited {
     color: #526d73;
 }
 
+a:hover {
+    color: hsl(29, 70%, 42%);
+    text-decoration: underline;
+}
+
+a:active {
+    color: #b45132;
+}
+
 nav a:link,
 nav a:visited {
     border-color: rgba(255, 255, 255, 0.6);
@@ -169,15 +179,6 @@ nav a:hover {
     position: relative;
     top: -3px;
     text-decoration: none;
-}
-
-a:hover {
-    color: hsl(29, 70%, 42%);
-    text-decoration: underline;
-}
-
-a:active {
-    color: #b45132;
 }
 
 a[href^="https"]::after {
@@ -460,6 +461,11 @@ dialog::backdrop {
     }
 }
 
+/*
+=====================================================================
+Lab 21: Float and overflow
+=====================================================================
+*/
 .screenshot {
     float: left;
     width: 45%;
@@ -482,6 +488,11 @@ pre {
     overflow: auto;
 }
 
+/*
+=====================================================================
+Lab 22: Position, z-index, centring
+=====================================================================
+*/
 body > nav {
     position: sticky;
     top: 0;
@@ -538,6 +549,11 @@ a.back-to-top {
     text-align: center;
 }
 
+/*
+=====================================================================
+Lab 23: Flexbox
+=====================================================================
+*/
 header {
     display: flex;
     flex-direction: row;
@@ -599,6 +615,11 @@ footer p {
     gap: 0.75rem;
 }
 
+/*
+=====================================================================
+Lab 24: Grid
+=====================================================================
+*/
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -616,6 +637,11 @@ footer p {
     row-gap: 1rem;
 }
 
+/*
+=====================================================================
+Lab 26: Responsive design
+=====================================================================
+*/
 img {
     max-width: 100%;
     height: auto;
@@ -705,6 +731,11 @@ textarea {
     }
 }
 
+/*
+=====================================================================
+Lab 27: Transitions and animations
+=====================================================================
+*/
 .btn,
 nav a {
     transition: background-color 0.3s ease;
