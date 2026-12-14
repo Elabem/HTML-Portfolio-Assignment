@@ -17,8 +17,9 @@
 
 <header id="top">
 <canvas id="logo" width="120" height="120" role="img" aria-label="Logo with the initials EM">Elabem Medfer Alemu logo</canvas>
-<h1>Elabem Medfer Alemu</h1>
 <img src="images/profile.jpg" alt="Portrait of Elabem Medfer Alemu" title="Elabem Medfer Alemu" width="200" height="200">
+<div class="hero-text">
+<h1>Elabem Medfer Alemu</h1>
 <p class="tagline">Software Engineering student, Year 3, Addis Ababa Science and Technology University</p>
 <button type="button" class="btn" onclick="document.getElementById('contactDialog').showModal()">Contact me</button>
 <dialog id="contactDialog">
@@ -27,6 +28,9 @@
 <p><a href="#contact" onclick="document.getElementById('contactDialog').close()">Send me a message</a> or <a href="files/CV.pdf" download>download my CV</a>.</p>
 <button type="button" class="btn btn-secondary" onclick="document.getElementById('contactDialog').close()">Close</button>
 </dialog>
+</div>
+</header>
+
 <nav>
 <p>
 <a href="#intro">Introduction</a>
@@ -41,7 +45,6 @@
 <a href="projects.html">Projects Page</a>
 </p>
 </nav>
-</header>
 
 <main>
 
@@ -89,7 +92,7 @@ Your browser does not support the audio element.
 
 <section id="skills">
 <h2>Additional Skills</h2>
-
+<div class="skills-grid">
 <article>
 <h3>Sales &amp; Client Management</h3>
 <ul>
@@ -117,11 +120,13 @@ Your browser does not support the audio element.
 <li>Microsoft Office 365</li>
 </ul>
 </article>
+</div>
 </section>
 
 <section id="academic">
 <h2>Academic Record</h2>
 <p>Addis Ababa Science and Technology University (<abbr title="Addis Ababa Science and Technology University">AASTU</abbr>), Department of Software Engineering. The table below shows my courses for Year&nbsp;3, First&nbsp;Semester.</p>
+<div class="table-wrap">
 <table>
 <caption>Academic Record: Year 3, First Semester</caption>
 <thead>
@@ -145,7 +150,6 @@ Your browser does not support the audio element.
 <td>A</td>
 </tr>
 <tr>
-<!-- The Semester cell is already covered by rowspan="4" from the row above -->
 <td>DSA</td>
 <td>Data Structures and Algorithms</td>
 <td>4</td>
@@ -172,21 +176,22 @@ Your browser does not support the audio element.
 </tr>
 </tfoot>
 </table>
+</div>
 <h3>Credit Hours per Course</h3>
 <p>Each gauge shows the credit hours of a course on a scale from 0 to 4.</p>
-<p>
+<p class="meter-row">
 <label for="cr-coa">COA</label>
 <meter id="cr-coa" value="4" min="0" max="4">4 credit hours</meter> 4
 </p>
-<p>
+<p class="meter-row">
 <label for="cr-dsa">DSA</label>
 <meter id="cr-dsa" value="4" min="0" max="4">4 credit hours</meter> 4
 </p>
-<p>
+<p class="meter-row">
 <label for="cr-ip">IP</label>
 <meter id="cr-ip" value="3" min="0" max="4">3 credit hours</meter> 3
 </p>
-<p>
+<p class="meter-row">
 <label for="cr-oop">OOP</label>
 <meter id="cr-oop" value="3" min="0" max="4">3 credit hours</meter> 3
 </p>
@@ -215,7 +220,8 @@ The word <abbr title="HyperText Markup Language">HTML</abbr> is an abbreviation.
 
 <h3>Code example</h3>
 <p>This is a simple C++ program that prints a message using <code>std::cout</code>:</p>
-<pre><code>#include &lt;iostream&gt;
+<pre><code>// This example program prints a greeting message to standard output and demonstrates horizontal scrolling on narrow viewports
+#include &lt;iostream&gt;
 
 int main() {
     std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
@@ -278,11 +284,13 @@ int main() {
 
 <section id="contact">
 <h2>Contact</h2>
+<div class="contact-links">
 <p>Email: <a href="mailto:elabem.medfer@aastustudent.edu.et">elabem.medfer@aastustudent.edu.et</a></p>
 <p>GitHub: <a href="https://github.com/Elabem">github.com/Elabem</a></p>
 <p>LinkedIn: <a href="https://www.linkedin.com/in/elabem-medfer-5158b2364">linkedin.com/in/elabem-medfer-5158b2364</a></p>
 <p><a href="files/cv.pdf" download>Download my <abbr title="Curriculum Vitae">CV</abbr> (PDF)</a></p>
 <p>See my work on the <a href="projects.html">Projects page</a>.</p>
+</div>
 
 <h3>Connect with me</h3>
 <img src="images/connect-banner.png" usemap="#connectmap" alt="Connect banner with three clickable areas: GitHub, LinkedIn and Email" width="600" height="200">
@@ -374,7 +382,7 @@ int main() {
 </p>
 </footer>
 
-
+<a href="#top" class="back-to-top">&uarr; Top</a>
 
 </body>
 </html>
